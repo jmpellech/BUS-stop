@@ -1,0 +1,115 @@
+21:30:05:BUS-stop:INFO: ***Logging start***
+21:30:05:BUS-stop:INFO: task_path = ./data/SST-2/bal/0
+21:30:05:BUS-stop:INFO: {'task': 'SST-2', 'data_path': 'bal/0', 'seed': 1, 'unlabeled_fraction': 0.5, 'pt_model': 'TFBertModel', 'pt_model_checkpoint': './params/bert_tf/', 'max_seq_length': 64, 'word_freeze': False, 'learning_rate': 3e-05, 'drop_rate': 0.2, 'epochs': 50, 'batch_size': 16, 'patience': 10, 'val_ratio': 0.5, 'T': 5, 'n_base': 1, 'n_que': 5, 'verbose': 0, 'cali_acc_or_f1': 'f1', 'bias_lab_or_val': 'val', 'log_prefix': 'exp2_seed1_fraction0.50_'}
+21:30:05:BUS-stop:INFO: Running on /GPU:0
+21:30:05:BUS-stop:INFO: devices = ['/GPU:0']
+21:30:05:BUS-stop:INFO: Number of devices: 1
+21:30:05:BUS-stop:INFO: *******************
+21:30:05:BUS-stop:INFO: ***Preprocessing***
+21:30:05:BUS-stop:INFO: *******************
+21:30:05:BUS-stop:INFO: In file ./data/SST-2/bal/0/labeled.tsv, we read 100 samples, 
+21:30:05:BUS-stop:INFO: where the class distribution is {'0': 50, '1': 50, None: 0}.
+21:30:05:BUS-stop:INFO: In file ./data/SST-2/bal/0/test_with_gold.tsv, we read 1821 samples, 
+21:30:05:BUS-stop:INFO: where the class distribution is {'0': 912, '1': 909, None: 0}.
+21:30:05:BUS-stop:INFO: In file ./data/SST-2/bal/0/unlabeled.tsv, we read 1821 samples, 
+21:30:05:BUS-stop:INFO: where the class distribution is {'0': 0, '1': 0, None: 1821}.
+21:30:05:BUS-stop:INFO: Experiment 2 unlabeled fraction: 0.5
+21:30:05:BUS-stop:INFO: Unlabeled samples: 910 / 1821
+21:30:05:BUS-stop:INFO: Labeled//Test//Unlabeled matrix shape = (100, 64) // (1821, 64) // (910, 64)
+21:30:05:BUS-stop:INFO: ***Train***
+21:30:05:BUS-stop:INFO: Example 0
+21:30:05:BUS-stop:INFO: Label 0
+21:30:05:BUS-stop:INFO: Token ids [  101  1037 18856 18163  6588  7609 14427 17312  1010  1037  2806  1011
+  2489  6912  1999 16924  1998 26865  1012   102     0     0     0     0
+     0     0     0     0     0     0     0     0     0     0     0     0
+     0     0     0     0     0     0     0     0     0     0     0     0
+     0     0     0     0     0     0     0     0     0     0     0     0
+     0     0     0     0]
+21:30:05:BUS-stop:INFO: Tokens ['[CLS]', 'a', 'cl', '##ums', '##ily', 'manufactured', 'exploitation', 'flick', ',', 'a', 'style', '-', 'free', 'exercise', 'in', 'manipulation', 'and', 'mayhem', '.', '[SEP]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]']
+21:30:05:BUS-stop:INFO: Token mask [1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+21:30:05:BUS-stop:INFO: ***Train***
+21:30:05:BUS-stop:INFO: Example 1
+21:30:05:BUS-stop:INFO: Label 0
+21:30:05:BUS-stop:INFO: Token ids [  101  2004 17266  7507 11467  2004  2009  2003  4487 13102  8820  3468
+  1012   102     0     0     0     0     0     0     0     0     0     0
+     0     0     0     0     0     0     0     0     0     0     0     0
+     0     0     0     0     0     0     0     0     0     0     0     0
+     0     0     0     0     0     0     0     0     0     0     0     0
+     0     0     0     0]
+21:30:05:BUS-stop:INFO: Tokens ['[CLS]', 'as', 'sac', '##cha', '##rine', 'as', 'it', 'is', 'di', '##sp', '##osa', '##ble', '.', '[SEP]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]']
+21:30:05:BUS-stop:INFO: Token mask [1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+21:30:05:BUS-stop:INFO: ***Test***
+21:30:05:BUS-stop:INFO: Example 0
+21:30:05:BUS-stop:INFO: Label 0
+21:30:05:BUS-stop:INFO: Token ids [  101 15491 28616 22444  4095  1997  6782  1998 11541  1012   102     0
+     0     0     0     0     0     0     0     0     0     0     0     0
+     0     0     0     0     0     0     0     0     0     0     0     0
+     0     0     0     0     0     0     0     0     0     0     0     0
+     0     0     0     0     0     0     0     0     0     0     0     0
+     0     0     0     0]
+21:30:05:BUS-stop:INFO: Tokens ['[CLS]', 'uneasy', 'mis', '##hma', '##sh', 'of', 'styles', 'and', 'genres', '.', '[SEP]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]']
+21:30:05:BUS-stop:INFO: Token mask [1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+21:30:05:BUS-stop:INFO: ***Test***
+21:30:05:BUS-stop:INFO: Example 1
+21:30:05:BUS-stop:INFO: Label 0
+21:30:05:BUS-stop:INFO: Token ids [  101  2023  2143  1005  1055  3276  2000  5025  6980  2003  1996  2168
+  2004  2054  4234  1011  3392 19311  2075  1999  1037 12509  2064  2003
+  2000  5025  4586  1024  1037  3532  1011  1011  2065 25634  1011  1011
+ 20017  1012   102     0     0     0     0     0     0     0     0     0
+     0     0     0     0     0     0     0     0     0     0     0     0
+     0     0     0     0]
+21:30:05:BUS-stop:INFO: Tokens ['[CLS]', 'this', 'film', "'", 's', 'relationship', 'to', 'actual', 'tension', 'is', 'the', 'same', 'as', 'what', 'christmas', '-', 'tree', 'flock', '##ing', 'in', 'a', 'spray', 'can', 'is', 'to', 'actual', 'snow', ':', 'a', 'poor', '-', '-', 'if', 'durable', '-', '-', 'imitation', '.', '[SEP]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]']
+21:30:05:BUS-stop:INFO: Token mask [1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+ 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+21:30:05:BUS-stop:INFO: ***Unlabeled***
+21:30:05:BUS-stop:INFO: Example 0
+21:30:05:BUS-stop:INFO: Token ids [  101 15491 28616 22444  4095  1997  6782  1998 11541  1012   102     0
+     0     0     0     0     0     0     0     0     0     0     0     0
+     0     0     0     0     0     0     0     0     0     0     0     0
+     0     0     0     0     0     0     0     0     0     0     0     0
+     0     0     0     0     0     0     0     0     0     0     0     0
+     0     0     0     0]
+21:30:05:BUS-stop:INFO: Tokens ['[CLS]', 'uneasy', 'mis', '##hma', '##sh', 'of', 'styles', 'and', 'genres', '.', '[SEP]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]']
+21:30:05:BUS-stop:INFO: Token mask [1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+21:30:05:BUS-stop:INFO: ***Unlabeled***
+21:30:05:BUS-stop:INFO: Example 1
+21:30:05:BUS-stop:INFO: Token ids [  101  2023  2143  1005  1055  3276  2000  5025  6980  2003  1996  2168
+  2004  2054  4234  1011  3392 19311  2075  1999  1037 12509  2064  2003
+  2000  5025  4586  1024  1037  3532  1011  1011  2065 25634  1011  1011
+ 20017  1012   102     0     0     0     0     0     0     0     0     0
+     0     0     0     0     0     0     0     0     0     0     0     0
+     0     0     0     0]
+21:30:05:BUS-stop:INFO: Tokens ['[CLS]', 'this', 'film', "'", 's', 'relationship', 'to', 'actual', 'tension', 'is', 'the', 'same', 'as', 'what', 'christmas', '-', 'tree', 'flock', '##ing', 'in', 'a', 'spray', 'can', 'is', 'to', 'actual', 'snow', ':', 'a', 'poor', '-', '-', 'if', 'durable', '-', '-', 'imitation', '.', '[SEP]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]']
+21:30:05:BUS-stop:INFO: Token mask [1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+ 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+21:30:08:BUS-stop:INFO: ***********************
+21:30:08:BUS-stop:INFO: ***Preliminary stage***
+21:30:08:BUS-stop:INFO: ***********************
+21:30:26:BUS-stop:INFO: In 0-th run, [best_val_acc,best_val_loss] = [0.52,0.6817].
+21:30:51:BUS-stop:INFO: In 1-th run, [best_val_acc,best_val_loss] = [0.82,0.3793].
+21:31:18:BUS-stop:INFO: In 2-th run, [best_val_acc,best_val_loss] = [0.72,0.4871].
+21:31:44:BUS-stop:INFO: In 3-th run, [best_val_acc,best_val_loss] = [0.84,0.4571].
+21:32:09:BUS-stop:INFO: In 4-th run, [best_val_acc,best_val_loss] = [0.8,0.4308].
+21:32:09:BUS-stop:INFO: p_l_conf = [0.5407,0.5565,0.5621,...,0.9739,0.9743,0.9844]
+21:32:09:BUS-stop:INFO: class distribution of unlabeled data: pred [0.4868 0.5132] -> cali [0.5852 0.4148]
+21:32:09:BUS-stop:INFO: ****************
+21:32:09:BUS-stop:INFO: ***Main stage***
+21:32:09:BUS-stop:INFO: ****************
+21:32:23:BUS-stop:INFO: Epoch 1, s_conf=2.2746, s_class=0.9972, tst_acc=0.5975, tst_loss=0.6645
+21:32:30:BUS-stop:INFO: Epoch 2, s_conf=2.0979, s_class=0.9988, tst_acc=0.637, tst_loss=0.6378
+21:32:38:BUS-stop:INFO: Epoch 3, s_conf=1.7601, s_class=0.9946, tst_acc=0.7628, tst_loss=0.5686
+21:32:45:BUS-stop:INFO: Epoch 4, s_conf=0.5455, s_class=1.0, tst_acc=0.793, tst_loss=0.4576
+21:32:52:BUS-stop:INFO: Epoch 5, s_conf=0.7338, s_class=0.9319, tst_acc=0.8199, tst_loss=0.4137
+21:33:00:BUS-stop:INFO: Epoch 6, s_conf=1.5155, s_class=0.9943, tst_acc=0.7968, tst_loss=0.57
+21:33:07:BUS-stop:INFO: Epoch 7, s_conf=1.6951, s_class=0.8951, tst_acc=0.7974, tst_loss=0.625
+21:33:14:BUS-stop:INFO: Epoch 8, s_conf=1.812, s_class=0.9839, tst_acc=0.8479, tst_loss=0.4818
+21:33:21:BUS-stop:INFO: Epoch 9, s_conf=1.8399, s_class=0.9569, tst_acc=0.8479, tst_loss=0.5225
+21:33:21:BUS-stop:INFO: ***End training***
+21:33:21:BUS-stop:INFO: ***Load the model and Evaluate on test data***
+21:33:21:BUS-stop:INFO: BUS-stop's stop_epoch = 4
+21:33:25:BUS-stop:INFO: Final tst_acc : 0.793, tst_loss : 0.4576 
+

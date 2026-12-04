@@ -31,6 +31,7 @@ if __name__ == '__main__':
 	parser.add_argument("--task", required=True)
 	parser.add_argument("--data_path", default="")
 	parser.add_argument("--seed", type=int, default=0, help="Random seed for data shuffling")
+	parser.add_argument("--unlabeled_fraction", type=float, default=1.0, help="Fraction of unlabeled samples used for early stopping")
 	parser.add_argument("--pt_model", default="TFBertModel", help="Pre-trained model")
 	parser.add_argument("--pt_model_checkpoint", default="./params/bert_base/", help="Model checkpoint to load pre-trained weights")
 	parser.add_argument("--max_seq_length", type=int, default=64, help="Maximum sequence length")
@@ -70,6 +71,10 @@ if __name__ == '__main__':
 
 	#Variables for preprocessing
 	GLOBAL_SEED = args["seed"]
+
+	#set random seeds for reproducibility
+	np.random.seed(GLOBAL_SEED)
+	tf.random.set_seed(GLOBAL_SEED)
 	pt_model = args["pt_model"]
 	pt_model_checkpoint = args["pt_model_checkpoint"]
 	task = args["task"]
@@ -127,11 +132,28 @@ if __name__ == '__main__':
 	tst_examples = processor.tsv_to_examples('test_with_gold.tsv') 
 	unl_examples = processor.tsv_to_examples('unlabeled.tsv')
 
-	X_lab,y_lab = processor.examples_to_features(lab_examples)
-	X_tst,y_tst = processor.examples_to_features(tst_examples)
+	X_lab, y_lab = processor.examples_to_features(lab_examples)
+	X_tst, y_tst = processor.examples_to_features(tst_examples)
+
+	#Experiment 2: Reduce the unlabeled stopping set
+	unlabeled_fraction = args["unlabeled_fraction"]
+
+	if not 0 < unlabeled_fraction <= 1:
+			parser.error("--unlabeled_fraction must be between 0 (exclusive) and 1")
+
+	original_unl_len = len(unl_examples)
+	subset_size = max(1, int(original_unl_len * unlabeled_fraction))
+
+	rng = np.random.RandomState(GLOBAL_SEED)
+	selected_indices = np.sort(rng.choice(original_unl_len, size=subset_size, replace=False))
+
+	unl_examples = pp.select_by_index(unl_examples, selected_indices)
 	X_unl,y_unl = processor.examples_to_features(unl_examples)
 
 	lab_len, unl_len = len(lab_examples), len(unl_examples)
+
+	logger.info("Experiment 2 unlabeled fraction: {}".format(unlabeled_fraction))
+	logger.info("Unlabeled samples: {} / {}".format(unl_len, original_unl_len))
 	num_labels = len(label_list)
 
 	logger.info('Labeled//Test//Unlabeled matrix shape = {} // {} // {}'.format(
@@ -214,18 +236,26 @@ if __name__ == '__main__':
 		unl_confs = np.sort(unl_probs.max(1))
 		unl_dist = unl_probs.mean(0)
 		
-		_ids = np.arange(0,unl_len,unl_len/lab_len).astype('int32') # for downsampling
-		print("unl_confs:", unl_confs[_ids])
+		#match unlabeled confidence values to the labeled confidence count
+		if unl_len >= lab_len:
+				_ids = np.arange(0, unl_len, unl_len / lab_len).astype('int32')
+				matched_confs = unl_confs[_ids[:lab_len]]
+		else:
+				#interpolate when the unlabeled set is smaller
+				matched_confs = np.interp(np.linspace(0, 1, lab_len), np.linspace(0, 1, unl_len), unl_confs)
+
+		print("unl_confs:", matched_confs)
 		print("p_l_conf:", p_l_conf)
-		print("unl_confs NaN:", np.isnan(unl_confs[_ids]).any())
+		print("unl_confs NaN:", np.isnan(matched_confs).any())
 		print("p_l_conf NaN:", np.isnan(p_l_conf).any())
-		print("unl_confs Inf:", np.isinf(unl_confs[_ids]).any())
+		print("unl_confs Inf:", np.isinf(matched_confs).any())
 		print("p_l_conf Inf:", np.isinf(p_l_conf).any())
-		s_conf = euclidean(unl_confs[_ids], p_l_conf)
+
+		s_conf = euclidean(matched_confs, p_l_conf)
 		s_class = 1.-cosine(unl_dist, c_u_cali)
-		#logger.info("Epoch {}, s_conf={}, s_class={}".format(epoch,round(s_conf,4),round(s_class,4)))
+
 		logger.info("Epoch {}, s_conf={}, s_class={}, tst_acc={}, tst_loss={}".format(
-				epoch, round(s_conf,4), round(s_class,4), round(tst_acc,4), round(tst_loss,4)))
+			epoch, round(s_conf,4), round(s_class,4), round(tst_acc,4), round(tst_loss,4)))
 		
 		if s_conf < best_conf:
 			n_pat = 0
