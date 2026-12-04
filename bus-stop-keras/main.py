@@ -32,6 +32,7 @@ if __name__ == '__main__':
 	parser.add_argument("--data_path", default="")
 	parser.add_argument("--seed", type=int, default=0, help="Random seed for data shuffling")
 	parser.add_argument("--unlabeled_fraction", type=float, default=1.0, help="Fraction of unlabeled samples used for early stopping")
+	parser.add_argument("--temperature", type=float, default=1.0)
 	parser.add_argument("--pt_model", default="TFBertModel", help="Pre-trained model")
 	parser.add_argument("--pt_model_checkpoint", default="./params/bert_base/", help="Model checkpoint to load pre-trained weights")
 	parser.add_argument("--max_seq_length", type=int, default=64, help="Maximum sequence length")
@@ -99,6 +100,12 @@ if __name__ == '__main__':
 
 	#Main stage variables
 	n_que = args["n_que"]
+
+	#temperature scaling
+	temperature = args["temperature"]
+
+	if temperature <= 0:
+		parser.error("Temperature must be greater than 0")
 
 	for indx, model in enumerate(MODELS):
 		if model[0].__name__ == pt_model:
@@ -232,8 +239,15 @@ if __name__ == '__main__':
 		trn_loss,trn_acc = model.evaluate(X_lab, y_lab)
 		tst_loss,tst_acc = model.evaluate(X_tst, y_tst) # 
 		
-		unl_probs = softmax(model.predict(X_unl),axis=1)
-		unl_confs = np.sort(unl_probs.max(1))
+		#calculate original prediction probabilities
+		unl_logits = model.predict(X_unl)
+		unl_probs = softmax(unl_logits, axis=1)
+
+		#apply temperature scaling to confidence estimates
+		scaled_probs = softmax(unl_logits / temperature, axis=1)
+		unl_confs = np.sort(scaled_probs.max(1))
+
+		#keep original class distribution
 		unl_dist = unl_probs.mean(0)
 		
 		#match unlabeled confidence values to the labeled confidence count
