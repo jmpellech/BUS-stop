@@ -225,7 +225,12 @@ if __name__ == '__main__':
 	queue = deque(n_que*[0], n_que)
 	best_conf, n_pat = np.inf, 0
 	rand_indices = np.arange(lab_len)
-	for epoch in range(1,epochs+1):
+
+	#track whether BUS-stop has reached its stopping condition
+	bus_stopped = False
+
+	#continue training for 30 epochs to reproduce Figure 2
+	for epoch in range(1, 31):
 		
 		rand_indices = shuffle(rand_indices,random_state=GLOBAL_SEED)
 		for step in range(steps_per_epoch):
@@ -271,20 +276,24 @@ if __name__ == '__main__':
 		logger.info("Epoch {}, s_conf={}, s_class={}, tst_acc={}, tst_loss={}".format(
 			epoch, round(s_conf,4), round(s_class,4), round(tst_acc,4), round(tst_loss,4)))
 		
-		if s_conf < best_conf:
-			n_pat = 0
-			queue = deque(n_que*[0], n_que)
-			best_conf = s_conf
-		else:
-			n_pat += 1 
-		
-		if n_pat < n_que:
-			if s_class > max(queue):
-				best_weights = model.get_weights()
-				stop_epoch = epoch
-			queue.append(s_class)
-		else:
-			break
+		#apply BUS-stop until its stopping condition is reached
+		if not bus_stopped:
+			if s_conf < best_conf:
+				n_pat = 0
+				queue = deque(n_que*[0], n_que)
+				best_conf = s_conf
+			else:
+				n_pat += 1
+
+			if n_pat < n_que:
+				if s_class > max(queue):
+					best_weights = model.get_weights()
+					stop_epoch = epoch
+				queue.append(s_class)
+			else:
+				#preserve the selected model and continue training
+				bus_stopped = True
+				logger.info("BUS-stop triggered at epoch {}".format(epoch))
 	logger.info('***End training***')
 
 	logger.info('***Load the model and Evaluate on test data***')
