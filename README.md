@@ -26,7 +26,7 @@ This repository contains our reproduction and experimental extensions of BUS-sto
 ### Experimental Results
 
 * **[Figure 2](https://github.com/jmpellech/BUS-stop/tree/Figure2/bus-stop-keras/results/figure2)**: Reproduces the training curves from the original paper.
-* **[Experiment 1](https://github.com/jmpellech/BUS-stop/blob/Experiment1/bus-stop-keras/README.md)**: Investigates the effect of changing the number of preliminary training runs.
+* **[Experiment 1](https://github.com/jmpellech/BUS-stop/blob/Experiment1/bus-stop-keras)**: Investigates the effect of changing the number of preliminary training runs.
 * **[Experiment 2](https://github.com/jmpellech/BUS-stop/tree/Experiment2/bus-stop-keras/results/experiment2)**: Evaluates different fractions of unlabeled data.
 * **[Experiment 3](https://github.com/jmpellech/BUS-stop/tree/Experiment3/bus-stop-keras/results/experiment3)**: Evaluates confidence temperature scaling.
 
