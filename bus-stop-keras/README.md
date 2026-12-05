@@ -1,3 +1,35 @@
+## CS436/536 Experiment 2: Unlabeled Data Fraction
+
+This experiment investigates how reducing the unlabeled stopping set affects BUS-stop's classification accuracy, stopping epoch, and runtime.
+
+We evaluated unlabeled fractions of 1.0, 0.75, 0.50, 0.25, and 0.10 using 10 random seeds (0–9).
+
+### Running the Experiment
+
+Run the following from `bus-stop-keras/` with the required dependencies and BERT checkpoint installed.
+
+```bash
+python main.py \
+  --task SST-2 \
+  --data_path bal/0 \
+  --pt_model_checkpoint ./params/bert_tf/ \
+  --epochs 50 \
+  --T 5 \
+  --n_base 1 \
+  --batch_size 16 \
+  --seed 0 \
+  --unlabeled_fraction 0.50 \
+  --log_prefix exp2_example_
+```
+
+Change `--unlabeled_fraction` and `--seed` to reproduce the different configurations.
+
+The default fraction of 1.0 uses the full unlabeled dataset.
+
+### Results
+
+Results and analysis scripts are available in `results/experiment2/`, including `summary.csv` and `all_runs.csv`.
+
 # Keras-version
 
 First, you need to download pre-trained parameters (See 'download_params.py').  
