@@ -1,3 +1,36 @@
+## CS436/536 Experiment 3: Temperature Scaling
+
+This experiment investigates how changing the temperature of softmax confidence estimates affects BUS-stop's stopping decisions and classification accuracy.
+
+We evaluated temperatures of 0.5, 1.0, 2.0, and 5.0 using 10 random seeds (0–9).
+
+### Running the Experiment
+
+Run the following from `bus-stop-keras/` with the required dependencies and BERT checkpoint installed.
+
+```bash
+python main.py \
+  --task SST-2 \
+  --data_path bal/0 \
+  --pt_model_checkpoint ./params/bert_tf/ \
+  --epochs 50 \
+  --T 5 \
+  --n_base 1 \
+  --batch_size 16 \
+  --seed 0 \
+  --temperature 2.0 \
+  --unlabeled_fraction 1.0 \
+  --log_prefix exp3_example_
+```
+
+Change `--temperature` and `--seed` to reproduce the different configurations.
+
+A temperature of 1.0 represents the unmodified confidence calculation. Temperature scaling is applied to main-stage confidence estimates; the preliminary-stage reference distribution and class-similarity calculation are unchanged.
+
+### Results
+
+Individual training logs are available in `results/experiment3/`. The analysis script and summary CSV files are located in `bus-stop-keras/`.
+
 # Keras-version
 
 First, you need to download pre-trained parameters (See 'download_params.py').  
