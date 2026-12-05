@@ -4,8 +4,8 @@ This repository contains our reproduction and experimental extensions of BUS-sto
 
 ### Team Contributions
 
-* @jmpellech: Figure 2 reproduction, Experiment 2 (unlabeled sample fractions), and Experiment 3 (temperature scaling)
-* @David-Kohn64: Experiment 1 (preliminary training runs)
+* [@jmpellech](https://github.com/jmpellech): Figure 2 reproduction, Experiment 2 (unlabeled sample fractions), and Experiment 3 (temperature scaling)
+* [@David-Kohn64](https://github.com/David-Kohn64): Experiment 1 (preliminary training runs)
 
 
 ### Experiments
