@@ -1,3 +1,45 @@
+## CS436/536 Final Research Project
+
+This repository contains our reproduction and experimental extensions of BUS-stop, an early stopping method for text classification using unlabeled samples.
+
+### Team Contributions
+
+* @jmpellech: Figure 2 reproduction, Experiment 2 (unlabeled sample fractions), and Experiment 3 (temperature scaling)
+* @David-Kohn64: Experiment 1 (preliminary training runs)
+
+
+### Experiments
+
+* Figure 2: Reproduces the training curves from the original paper
+* Experiment 1: Investigates the effect of changing the number of preliminary training runs
+* Experiment 2: Evaluates different fractions of unlabeled data
+* Experiment 3: Evaluates confidence temperature scaling
+
+
+### Important Code Modifications
+
+* Figure 2: Extended training to 30 epochs to visualize performance and similarity measures while preserving the checkpoint selected by BUS-stop
+* Experiment 1: Modified the number of preliminary training runs to evaluate its effect on BUS-stop's performance
+* Experiment 2: Added the `--unlabeled_fraction` argument to control the proportion of unlabeled samples used during training and early stopping
+* Experiment 3: Added the `--temperature` argument to apply temperature scaling to confidence estimates during the main training stage
+
+### Experimental Results
+
+* **[Figure 2](https://github.com/jmpellech/BUS-stop/tree/Figure2/bus-stop-keras/results/figure2)**: Reproduces the training curves from the original paper.
+* **[Experiment 1](https://github.com/jmpellech/BUS-stop/blob/Experiment1/bus-stop-keras/README.md)**: Investigates the effect of changing the number of preliminary training runs.
+* **[Experiment 2](https://github.com/jmpellech/BUS-stop/tree/Experiment2/bus-stop-keras/results/experiment2)**: Evaluates different fractions of unlabeled data.
+* **[Experiment 3](https://github.com/jmpellech/BUS-stop/tree/Experiment3/bus-stop-keras/results/experiment3)**: Evaluates confidence temperature scaling.
+
+
+### Experimental Environments
+
+Experiment 1: Google Colab with an NVIDIA T4 GPU
+Figure 2, and Experiments 2 and 3:  RTX 3070 GPU
+
+### Original Source
+
+https://github.com/DMCB-GIST/BUS-stop
+
 # BUS-stop-code
 This code for 'Early Stopping Based on Unlabeled Samples in Text Classification', which is accepted in ACL 2022 main conference.  
 You can refer to [https://aclanthology.org/2022.acl-long.52/](https://aclanthology.org/2022.acl-long.52/).  
