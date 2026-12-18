@@ -2,6 +2,12 @@
 
 This repository contains our reproduction and experimental extensions of BUS-stop, an early stopping method for text classification using unlabeled samples.
 
+## Research Report
+
+Our [Final Research Report](docs/BUS-stop_Research_Report.pdf)
+details the methodology, experimental results, and conclusions
+from reproducing and evaluating BUS-stop.
+
 ### Team Contributions
 
 * [@jmpellech](https://github.com/jmpellech): Figure 2 reproduction, Experiment 2 (unlabeled sample fractions), and Experiment 3 (temperature scaling)
@@ -36,11 +42,17 @@ This repository contains our reproduction and experimental extensions of BUS-sto
 Experiment 1: Google Colab with an NVIDIA T4 GPU
 Figure 2, and Experiments 2 and 3:  RTX 3070 GPU
 
-### Original Source
+---
 
-https://github.com/DMCB-GIST/BUS-stop
+## Original BUS-stop Implementation
 
-# BUS-stop-code
+The following documentation comes from the original
+[BUS-stop repository](https://github.com/DMCB-GIST/BUS-stop)
+by Choi et al. and is retained for reference.
+
+---
+
+### BUS-stop-code
 This code for 'Early Stopping Based on Unlabeled Samples in Text Classification', which is accepted in ACL 2022 main conference.  
 You can refer to [https://aclanthology.org/2022.acl-long.52/](https://aclanthology.org/2022.acl-long.52/).  
 
@@ -50,7 +62,7 @@ Jupyter example 'run-cell-by-cell.ipynb' in "bus-stop-keras" could help quick un
 We can also develop new versions upon request. The code and description may be updated later.  
 (* This code is for non-commercial use.)
 
-# Performance 
+### Performance 
 * **Accuracy in Balanced Classification**  
 
 |                 | SST-2     | IMDB      | Elec      | AG-news   | DBpedia   | Average   |
@@ -84,7 +96,7 @@ BUS-stop is a combination of conf-sim and class-sim. The red vertical line denot
 The loss and conf-sim were scaled between 0.25-0.75 for easy comparison.  
 The BUS-stop enables fine-stopping, which skillfully avoids the points where the performance is decreased by fluctuations.
 
-# How to run <sub><sup>(for Keras version)</sup></sub>
+### How to run <sub><sup>(for Keras version)</sup></sub>
 First, you need to download pre-trained parameters (See 'download_params.py' in "bus-stop-keras").  
 Below is an example code for BERT-base.  
 ````
